@@ -1,0 +1,10 @@
+# =====================================================================
+#  Perfil DOCKER — usado quando a API roda em container junto com um MySQL
+#  (o docker-compose será montado em uma próxima etapa).
+#  "mysql" é o nome do serviço do banco dentro da rede do docker-compose.
+# =====================================================================
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql:3306/pingado?serverTimezone=America/Sao_Paulo}
+    username: ${DB_USUARIO:pingado}
+    password: ${DB_SENHA:pingado}
