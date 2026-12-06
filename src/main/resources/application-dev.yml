@@ -1,0 +1,28 @@
+# =====================================================================
+#  Perfil DEV — banco MySQL no Aiven (ou qualquer MySQL que você apontar)
+#
+#  Exemplo de DB_URL para o Aiven (troque host e porta pelos do seu serviço):
+#  jdbc:mysql://SEU-HOST.aivencloud.com:PORTA/pingado?sslMode=REQUIRED&serverTimezone=America/Sao_Paulo
+# =====================================================================
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pingado?createDatabaseIfNotExist=true&serverTimezone=America/Sao_Paulo}
+    username: ${DB_USUARIO:root}
+    password: ${DB_SENHA:root}
+    hikari:
+      maximum-pool-size: 5
+
+  jpa:
+    show-sql: false
+
+pingado:
+  jwt:
+    # Segredo APENAS para desenvolvimento. Em produção, sempre defina PINGADO_JWT_SEGREDO.
+    segredo: ${PINGADO_JWT_SEGREDO:dev-pingado-segredo-local-troque-em-producao-2026}
+  admin:
+    email: ${PINGADO_ADMIN_EMAIL:admin@pingado.dev}
+    senha: ${PINGADO_ADMIN_SENHA:Admin@123}
+
+logging:
+  level:
+    br.com.pingado: DEBUG

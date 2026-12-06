@@ -1,0 +1,63 @@
+# =====================================================================
+#  Pingado API — configuração comum a todos os ambientes
+#  Valores sensíveis vêm de variáveis de ambiente (veja .env.example).
+# =====================================================================
+spring:
+  application:
+    name: pingado-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  # Lê o arquivo .env da raiz do projeto (se existir) como variáveis de configuração.
+  # Assim você não precisa configurar variáveis de ambiente no IntelliJ.
+  config:
+    import: "optional:file:.env[.properties]"
+
+  jpa:
+    open-in-view: false
+    # O Flyway é a única fonte da verdade do banco: o Hibernate não cria nem altera tabelas.
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Sao_Paulo
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    time-zone: America/Sao_Paulo
+    default-property-inclusion: non_null
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORTA:587}
+    username: ${MAIL_USUARIO:}
+    password: ${MAIL_SENHA:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+pingado:
+  front-url: ${PINGADO_FRONT_URL:http://localhost:3000}
+  jwt:
+    segredo: ${PINGADO_JWT_SEGREDO}
+    expiracao-acesso-minutos: ${PINGADO_JWT_EXPIRACAO_MINUTOS:60}
+    expiracao-refresh-dias: ${PINGADO_JWT_REFRESH_DIAS:7}
+  cors:
+    origens: ${PINGADO_CORS_ORIGENS:http://localhost:3000}
+  email:
+    habilitado: ${PINGADO_EMAIL_HABILITADO:false}
+    remetente: ${PINGADO_EMAIL_REMETENTE:Pingado <nao-responda@pingado.com.br>}
+  admin:
+    nome: ${PINGADO_ADMIN_NOME:Administrador Pingado}
+    email: ${PINGADO_ADMIN_EMAIL:}
+    senha: ${PINGADO_ADMIN_SENHA:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  default-produces-media-type: application/json
