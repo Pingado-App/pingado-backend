@@ -19,7 +19,7 @@ public class CuradoriaMapper {
     private final CafeMapper cafeMapper;
 
     public CuradoriaResposta paraResposta(Curadoria c) {
-        return new CuradoriaResposta(c.getId(), c.getMesReferencia().toString(), c.getTema(), c.getTextoCurador(),
+        return new CuradoriaResposta(c.getId(), c.getMesReferencia().toString(), c.getTema(), c.getTextoCurador(), c.getAutorFala(),
                 c.getImagemCapaUrl(), c.getStatus(), c.getPublicadaEm(),
                 c.getCafes().stream().map(item -> cafeMapper.paraResumo(item.getCafe())).toList());
     }

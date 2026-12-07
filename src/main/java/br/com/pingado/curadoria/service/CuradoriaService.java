@@ -193,6 +193,7 @@ public class CuradoriaService {
     private void copiarTextos(CuradoriaRequisicao req, Curadoria curadoria) {
         curadoria.setTema(req.tema().trim());
         curadoria.setTextoCurador(req.textoCurador().trim());
+        curadoria.setAutorFala(req.autorFala() == null || req.autorFala().isBlank() ? null : req.autorFala().trim());
         curadoria.setImagemCapaUrl(req.imagemCapaUrl());
     }
 
