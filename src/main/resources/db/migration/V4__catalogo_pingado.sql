@@ -233,34 +233,35 @@ UNION ALL SELECT id, 0, '/images/cafes/horizonte-claro.webp' FROM cafe WHERE slu
 UNION ALL SELECT id, 0, '/images/cafes/primavera-brasileira.webp' FROM cafe WHERE slug = 'primavera-brasileira';
 
 -- ------------------------------------------------------------ curadorias (edições de janeiro a setembro)
--- O texto do curador é uma fala curta, em primeira pessoa: a home mostra entre aspas, assinada pela curadoria.
+-- O texto do curador é uma fala curta (até 140 caracteres), em primeira pessoa:
+-- a home mostra entre aspas, assinada pela curadoria, em no máximo 3 linhas.
 INSERT INTO curadoria (mes_referencia, tema, texto_curador, imagem_capa_url, status, publicada_em, criado_em) VALUES
 ('2026-01', 'Para começar o ano',
- 'Janeiro pede cafés que acordam devagar. Escolhi três origens para abrir o ano com calma.',
+ 'Janeiro pede cafés que acordam devagar, para começar o ano com calma.',
  NULL, 'PUBLICADA', '2026-01-01 08:00:00', NOW(6)),
 ('2026-02', 'Café de carnaval',
- 'Fevereiro é festa: separei um café para o bloco, um para a ressaca e um para a varanda.',
+ 'Fevereiro é festa: um café para o bloco, outro para a ressaca.',
  NULL, 'PUBLICADA', '2026-02-01 08:00:00', NOW(6)),
 ('2026-03', 'Raízes',
- 'Este mês é delas. Uma edição especial para as mulheres que mantêm o café vivo.',
+ 'Este mês é delas: uma edição para as mulheres do café.',
  NULL, 'PUBLICADA', '2026-03-01 08:00:00', NOW(6)),
 ('2026-04', 'Do suave ao intenso',
- 'A colheita começou. Montei uma escada de sabores, do suave ao cacau mais intenso.',
+ 'A colheita começou: do suave ao cacau mais intenso.',
  NULL, 'PUBLICADA', '2026-04-01 08:00:00', NOW(6)),
 ('2026-05', 'Outono brasileiro',
- 'Com os dias mais curtos, quis cafés que abraçam: mel, chocolate e o doce da serra.',
+ 'Dias mais curtos pedem cafés que abraçam.',
  NULL, 'PUBLICADA', '2026-05-01 08:00:00', NOW(6)),
 ('2026-06', 'Festa junina',
- 'Junho tem cheiro de fogueira. Estes cafés lembram quermesse, festa e manhã gelada.',
+ 'Junho tem cheiro de fogueira e de doce de quermesse.',
  NULL, 'PUBLICADA', '2026-06-01 08:00:00', NOW(6)),
 ('2026-07', 'Microlotes de inverno',
- 'No inverno, fui atrás de lotes pequenos e raros. O Caparaó me surpreendeu.',
+ 'No inverno, fui atrás de lotes pequenos e raros.',
  NULL, 'PUBLICADA', '2026-07-01 08:00:00', NOW(6)),
 ('2026-08', 'Legado',
- 'Agosto é sobre quem veio antes de nós. Cafés para tomar devagar, com memória.',
+ 'Cafés para tomar devagar, em homenagem a quem veio antes.',
  NULL, 'PUBLICADA', '2026-08-01 08:00:00', NOW(6)),
 ('2026-09', 'Primavera',
- 'A primavera chega primeiro na xícara. Quis reunir cafés que vão das flores à fruta madura.',
+ 'A primavera chega primeiro na xícara.',
  NULL, 'PUBLICADA', '2026-09-01 08:00:00', NOW(6));
 
 INSERT INTO curadoria_cafe (curadoria_id, cafe_id, ordem)

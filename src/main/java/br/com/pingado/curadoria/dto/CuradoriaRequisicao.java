@@ -13,6 +13,7 @@ import java.util.List;
  * <p>Enquanto for rascunho, pode ter de 0 a 4 cafés; para publicar, precisa de 2 a 4 (RN07).</p>
  *
  * @param mesReferencia mês no formato "AAAA-MM", ex.: "2026-12"
+ * @param textoCurador  fala curta do curador (até 140 caracteres), exibida entre aspas na home
  * @param cafesIds      cafés na ordem em que devem aparecer
  */
 public record CuradoriaRequisicao(
@@ -24,8 +25,8 @@ public record CuradoriaRequisicao(
         @Size(max = 120)
         String tema,
 
-        @NotBlank(message = "Escreva o texto do curador.")
-        @Size(max = 10000)
+        @NotBlank(message = "Escreva a fala do curador.")
+        @Size(max = 140, message = "A fala do curador deve ter no máximo 140 caracteres (cerca de 3 linhas na home).")
         String textoCurador,
 
         @Size(max = 255)
