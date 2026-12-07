@@ -233,33 +233,34 @@ UNION ALL SELECT id, 0, '/images/cafes/horizonte-claro.webp' FROM cafe WHERE slu
 UNION ALL SELECT id, 0, '/images/cafes/primavera-brasileira.webp' FROM cafe WHERE slug = 'primavera-brasileira';
 
 -- ------------------------------------------------------------ curadorias (edições de janeiro a setembro)
+-- O texto do curador é curto de propósito: aparece numa linha só, abaixo do tema, na home.
 INSERT INTO curadoria (mes_referencia, tema, texto_curador, imagem_capa_url, status, publicada_em, criado_em) VALUES
 ('2026-01', 'Para começar o ano',
- 'Janeiro pede cafés que acordam devagar. Do frutado da Chapada ao perfumado do Caparaó, terminando no aconchego da Mantiqueira: três jeitos de abrir o ano com uma boa xícara.',
+ 'Três origens para abrir o ano com uma boa xícara.',
  NULL, 'PUBLICADA', '2026-01-01 08:00:00', NOW(6)),
 ('2026-02', 'Café de carnaval',
- 'Fevereiro é festa. Escolhemos um café animado e cítrico para o bloco, um claro e elegante para a ressaca e um café de varanda para quando a folia acabar.',
+ 'Um café para o bloco, um para a ressaca e um de varanda.',
  NULL, 'PUBLICADA', '2026-02-01 08:00:00', NOW(6)),
 ('2026-03', 'Raízes',
- 'Em março, voltamos às raízes. Nossa edição especial do Mês da Mulher homenageia as produtoras que mantêm o café vivo, ao lado de um clássico firme do Sul de Minas e de um café sereno da serra.',
+ 'Uma edição especial em homenagem às mulheres do café.',
  NULL, 'PUBLICADA', '2026-03-01 08:00:00', NOW(6)),
 ('2026-04', 'Do suave ao intenso',
- 'Abril é mês de colheita começando. Montamos uma escada de sabores: do suave e doce ao cacau intenso, passando pelo gosto do terreiro.',
+ 'Cafés para acompanhar o começo da colheita.',
  NULL, 'PUBLICADA', '2026-04-01 08:00:00', NOW(6)),
 ('2026-05', 'Outono brasileiro',
- 'O outono traz dias mais curtos e cafés mais aconchegantes. Mel e frutas amarelas da Bahia, chocolate do Sul de Minas e o doce frio da serra.',
+ 'Cafés aconchegantes para os dias mais curtos.',
  NULL, 'PUBLICADA', '2026-05-01 08:00:00', NOW(6)),
 ('2026-06', 'Festa junina',
- 'Junho tem arraiá, fogueira e serra fria. Três cafés que lembram doce de quermesse, noite de festa e manhã gelada na montanha.',
+ 'Doce de quermesse, noite de fogueira e manhã gelada.',
  NULL, 'PUBLICADA', '2026-06-01 08:00:00', NOW(6)),
 ('2026-07', 'Microlotes de inverno',
- 'Em julho, buscamos lotes pequenos e especiais: um café floral do Sul de Minas, uma reserva da Mantiqueira e um microlote premiado do Caparaó.',
+ 'Três lotes pequenos e especiais para o inverno.',
  NULL, 'PUBLICADA', '2026-07-01 08:00:00', NOW(6)),
 ('2026-08', 'Legado',
- 'Agosto é sobre quem veio antes. Uma fazenda centenária da Alta Mogiana, o primeiro sol na Mantiqueira e o Legado, um café para tomar devagar.',
+ 'Uma homenagem a quem veio antes de nós.',
  NULL, 'PUBLICADA', '2026-08-01 08:00:00', NOW(6)),
 ('2026-09', 'Primavera',
- 'Setembro traz a florada dos cafezais. Três cafés claros e perfumados para receber a primavera.',
+ 'Três cafés claros e perfumados para a florada.',
  NULL, 'PUBLICADA', '2026-09-01 08:00:00', NOW(6));
 
 INSERT INTO curadoria_cafe (curadoria_id, cafe_id, ordem)
