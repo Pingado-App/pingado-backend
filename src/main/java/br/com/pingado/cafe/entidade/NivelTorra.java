@@ -6,6 +6,7 @@ package br.com.pingado.cafe.entidade;
  */
 public enum NivelTorra {
     CLARA,
+    MEDIA_CLARA,
     MEDIA,
     MEDIA_ESCURA,
     ESCURA

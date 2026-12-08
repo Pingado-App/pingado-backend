@@ -46,8 +46,13 @@ public class Curadoria {
     @Column(nullable = false, length = 120)
     private String tema;
 
+    /** Fala curta exibida entre aspas na home (de alguém da equipe, de um produtor...). */
     @Column(name = "texto_curador", nullable = false, columnDefinition = "TEXT")
     private String textoCurador;
+
+    /** Quem disse a fala, ex.: "Seu Ademir, Sítio Pico da Bandeira". Vazio = "Equipe Pingado". */
+    @Column(name = "autor_fala", length = 80)
+    private String autorFala;
 
     @Column(name = "imagem_capa_url", length = 255)
     private String imagemCapaUrl;
