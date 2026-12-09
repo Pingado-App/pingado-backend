@@ -51,6 +51,7 @@ public class SecurityConfig {
     /** Rotas de compra: só clientes compram, assinam e presenteiam. */
     private static final String[] ROTAS_CLIENTE = {
             "/api/v1/assinaturas/**",
+            "/api/v1/avaliacoes/**",
             "/api/v1/caixa/**",
             "/api/v1/pedidos/**",
             "/api/v1/presentes/**",
