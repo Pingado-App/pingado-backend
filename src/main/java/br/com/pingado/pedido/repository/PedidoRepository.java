@@ -20,6 +20,9 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     Optional<Pedido> findByIdAndClienteId(Long id, Long clienteId);
 
+    /** Último pedido do cliente num status (usado para achar a última caixa entregue). */
+    Optional<Pedido> findFirstByClienteIdAndStatusOrderByEntregueEmDesc(Long clienteId, StatusPedido status);
+
     @Query("""
             select p from Pedido p
             where (:status is null or p.status = :status)
